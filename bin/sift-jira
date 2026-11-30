@@ -250,7 +250,11 @@ def cmd_sprint_tickets(a):
                     "points": f.get("customfield_10017"), "parent": (f.get("parent") or {}).get("key"),
                     "assignee": (f.get("assignee") or {}).get("displayName"),
                     "other_open_sprints": [s["name"] for s in f.get("customfield_10010") or []
-                                           if s["id"] != a.sprint_id and s.get("state") != "closed"]})
+                                           if s["id"] != a.sprint_id and s.get("state") != "closed"],
+                    # closed sprints it was already in: carry-overs (other_open_sprints misses
+                    # them once the previous sprint has closed, which is every sprint-start day)
+                    "earlier_sprints": [s["name"] for s in f.get("customfield_10010") or []
+                                        if s["id"] != a.sprint_id and s.get("state") == "closed"]})
     json.dump(out, sys.stdout, indent=1)
     print()
 

@@ -52,8 +52,13 @@ Rules:
   under "Not tied to a 2027 goal". One ticket, one goal.
 - Titles are short and plain: what changes for Connect Workers, LLOs or staff. British spellings.
 - Flag, in one line per team at most: unestimated tickets, unassigned tickets, a ticket not
-  ready per `context/definition-of-ready.md` (no AC), carry-overs (`other_open_sprints` non-empty),
-  and a commitment well above velocity. Say what, not who is behind.
+  ready per `context/definition-of-ready.md` (no AC), carry-overs (`earlier_sprints` non-empty:
+  on a sprint's first day the previous sprint is already closed, so `other_open_sprints` is
+  almost always empty and is not the carry-over signal), and a commitment well above velocity.
+  Say what, not who is behind.
+- Velocity for the commitment check: if the snapshot is stale, take each team's done points
+  for its last three closed sprints from `bin/sift-jira sprint-data <id>` (`points_completed`)
+  and say it's Jira-derived.
 - Flag anything conflicting with the Product Principles or `context/decisions.md`.
 - Keep it to a screen per team.
 
