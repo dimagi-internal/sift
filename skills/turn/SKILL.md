@@ -30,6 +30,16 @@ improvements ship once (a canopy PR) instead of N backports.
 - New CCC ideas ("triage new CCC items", "roadmap intake", "intake") → `skills/roadmap-intake`.
 - CCCT backlog requests ("clean the backlog", "triage the backlog", "clean up CCCT") → `skills/clean-the-backlog`; grooming prep
   ("prep grooming", "what's ready for Thursday") → `skills/grooming-prep`.
+- "backlog-triage" is the OLD name (renamed 2026-11-04): on CCC it means `skills/roadmap-intake`,
+  on CCCT `skills/clean-the-backlog`. A prompt or schedule that still says it means those two.
+- **Unapproved earlier plans carry over, re-verified.** Before a sweep, check whether the previous
+  sweep's plan (`~/.sift/state/sweep-<date>/`) was applied (spot-check a row live; a cursor that was
+  never bumped means it wasn't). If not, every skill re-checks each earlier row against live Jira:
+  drop it if already fixed, revise it if changed, and label kept rows "carried from <date>". Write
+  ONE new combined plan that replaces the old one, and say so in the report. A row proposed three
+  times without an answer goes in a "decide or strike" list at the top; it is not re-proposed silently.
+  The cursors (`roadmap-intake`, `review-stale-<P>`) move only after an approved apply, so a missing
+  cursor means "due", not "never needed".
 - Interrupt trends ("interrupt summary", "what's coming into CI", "update the interrupt page") →
   `skills/interrupt-summary`; monthly on the 1st (its own schedule), posted to #connect-sift
   after approval.
