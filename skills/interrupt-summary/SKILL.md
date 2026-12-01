@@ -80,6 +80,12 @@ only the judgment, in `$D/notes.json`, using numbers from that printout:
 - Compare with last month's snapshot (`~/.sift/state/interrupt-summary/stats-*.json`, newest):
   note big shifts (a category doubling, a product change that should have cut volume but
   didn't) in the report, and in a note if they matter to readers.
+  **No snapshot on this machine** (state is per runner, so a cloud runner starts empty and every
+  ticket comes back `keyword`/`fallback`, none `prior`): fetch the month that dropped out of the
+  window (`fetch --from <old from> --to <new from> -o "$D/dropped.json"`) for last window's
+  per-type totals, and compare the newest full month's categories against the average of the
+  months before it. Say in the report that the comparison was recomputed from Jira, not read
+  from the published page.
 Re-run `render` with `--notes "$D/notes.json"`.
 
 ## 5. Check the page before showing it
@@ -105,7 +111,9 @@ On a yes:
   `url: https://claude.ai/artifact/2vochcmx84jjjk2gBFCkwY`. Never create a new artifact for the
   monthly update — the link people have must keep working.
 - **No Artifact tool (headless/canopy-web turn):** stop at the draft. Say the page is ready and
-  needs an interactive session to publish; leave the HTML attached to the turn.
+  needs an interactive session to publish; leave the HTML attached to the turn. Copy `$D` to
+  `~/.sift/state/interrupt-summary/draft-<YYYY-MM-DD>/` so the publishing session can run
+  `save` on it without rebuilding. The Slack post (step 8) waits for the publish too.
 - After a successful publish only: `bin/sift-interrupt-summary save "$D"` (carries the
   category assignments forward, snapshots the stats, stamps `last-run`). If `taxonomy.json`
   changed, ship it (branch → PR → merge, per CLAUDE.md).
