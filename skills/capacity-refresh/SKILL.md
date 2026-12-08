@@ -72,3 +72,13 @@ End the turn report with this single command for her to run:
 ```bash
 cd ~/emdash-projects/sift && git checkout -b context/capacity-<YYYY-MM-DD> && git add context/capacity-snapshot.md && git commit -m "Refresh capacity snapshot (<sprint>)" && git push -u origin HEAD && gh pr create --fill && gh pr merge --squash --delete-branch
 ```
+
+**On a cloud runner that command can't work.** The worktree is thrown away at turn end and
+`~/emdash-projects/sift` doesn't exist there, so the uncommitted file is lost, and on Mary's
+laptop the command commits nothing. The 17 Nov, 24 Nov and 1 Dec refreshes were all lost this way.
+Until Mary changes the 2026-11-03 ruling, on a cloud runner:
+- also save the snapshot as `~/.sift/state/capacity-snapshot-<YYYY-MM-DD>.md`. The next turn
+  starts from it rather than from the stale repo copy.
+- say in the report that the snapshot is not in the repo, and how many refreshes are now unshipped.
+- don't push it yourself. Ask Mary for one of two rulings: Sift opens the PR and she merges it, or
+  Sift ships capacity snapshots like any other repo change.
