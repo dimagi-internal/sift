@@ -59,7 +59,9 @@ Teams share sprint numbers, so several sprints can be "next" at once; list them 
   the question.
 - If they named only a team ("prep Blue"), offer that team's upcoming sprints.
 - On an unattended run (no one to ask), don't guess: post the list as the turn's output and
-  stop.
+  stop. **Exception:** when the run's prompt names the teams (the Wednesday schedule names
+  Mobile, Blue and Green), it has chosen for you: prep each named team's soonest upcoming sprint,
+  each as its own report and its own plan file (`plan-<team>-<sprint>.json`), never mixed.
 - A sprint with tickets from several teams, or tickets with no Team, is a finding for step 2,
   not a reason to skip it.
 
@@ -153,7 +155,9 @@ Lead with the sprint's name, dates and team, then give:
 Before drafting, check the earlier plans in `~/.sift/state/grooming-plans/*/` (and older
 `grooming-*`) for rows on this sprint's tickets, and spot-check them live (a link still missing
 or no Sift comment means the row wasn't applied). Drop rows already fixed, revise rows whose
-ticket changed, and label kept rows "carried from <date>". A row now proposed for the third time
+ticket changed, and label kept rows "carried from <date>". Also drop a carried row when its
+ticket has since started (it's carry-over now, unchecked) or when it's a missing link whose
+blocker is now Done (nothing left to wait on); say what you dropped and why in one line. A row now proposed for the third time
 goes in a **"Decide or strike"** list at the top of the report, so it isn't re-proposed silently.
 
 Link every key. Then give the plan: `comment` ops for drafted AC, done statements, description
