@@ -40,6 +40,13 @@ improvements ship once (a canopy PR) instead of N backports.
   times without an answer goes in a "decide or strike" list at the top; it is not re-proposed silently.
   The cursors (`roadmap-intake`, `review-stale-<P>`) move only after an approved apply, so a missing
   cursor means "due", not "never needed".
+- **Sweep plan layout** (what the carry-over check reads). Each lane writes
+  `~/.sift/state/sweep-<date>/<lane>-plan.json` (`ccc`, `ccct`, `ci`); merge them into
+  `combined-plan.json` (`{"title", "changes"}`) and dry-run that one file. Every row carries
+  `lane` (`ccc-intake` / `stale-ccc` / `ccct` / `stale-ccct` / `ci`), `first_proposed` (date),
+  `times_proposed` (+1 each sweep it is carried) and `decide_or_strike: true` once
+  `times_proposed` ≥ 4. The lanes are independent, so on a big sweep run each in its own
+  foreground sub-agent with this layout in its brief.
 - Interrupt trends ("interrupt summary", "what's coming into CI", "update the interrupt page") →
   `skills/interrupt-summary`; monthly on the 1st (its own schedule), posted to #connect-sift
   after approval.
