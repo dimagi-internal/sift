@@ -30,6 +30,8 @@ Plan file (written by skills/clean-the-backlog, roadmap-intake and the other swe
      {"op": "create_sprint", "board": 2830, "name": "Blue Pod - Sprint 104",
       "start": "2026-11-30T12:20:00.000Z", "end": "2026-12-14T12:20:00.000Z", "why": "..."},
      {"op": "update_sprint", "sprint": 6576, "fields": {"endDate": "2027-01-11T05:00:00.000Z"}, "why": "..."}]}
+  `link` reads "<key> <outward verb> <outward>": type Blocks, key A, outward B makes "A blocks B"
+  (B waits on A); "Polaris work item link" makes "<key> implements <outward>".
   `create` makes a new issue; `description` is plain text (converted to ADF). Its `ref` names the
   new key for later rows: write "$<ref>" as any later row's `key` or `outward`. A row whose ref
   failed to create errors instead of running. In a dry run the ref stays a placeholder.
