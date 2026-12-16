@@ -62,6 +62,10 @@ Teams share sprint numbers, so several sprints can be "next" at once; list them 
   stop. **Exception:** when the run's prompt names the teams (the Wednesday schedule names
   Mobile, Blue and Green), it has chosen for you: prep each named team's soonest upcoming sprint,
   each as its own report and its own plan file (`plan-<team>-<sprint>.json`), never mixed.
+  `upcoming-sprints` lists only sprints that already hold tickets, so a named team missing
+  from it may have an **empty** next sprint: check `bin/sift-jira sprints --state future`
+  and report "<team>'s <sprint> has no tickets yet" as a question for the room. Don't skip
+  the team without saying so.
 - A sprint with tickets from several teams, or tickets with no Team, is a finding for step 2,
   not a reason to skip it.
 
@@ -138,6 +142,8 @@ Also note, but keep short:
 - **Component:** `Web / Server` for Blue and Green, `Mobile` for Mobile. Propose it when
   missing; when it contradicts the team or the `[web]` / `[mobile]` prefix, flag it as a
   question for the room and don't pick one.
+- **8 points:** an 8 is a smell (definition of ready). Suggest a concrete split into two or
+  three smaller tickets, in the ticket's own terms. A missing estimate is agenda, not a defect.
 - **Product Principles:** if a ticket conflicts with one, flag it and quote the principle
   (`skills/product-principles`).
 
@@ -160,9 +166,17 @@ ticket has since started (it's carry-over now, unchecked) or when it's a missing
 blocker is now Done (nothing left to wait on); say what you dropped and why in one line. A row now proposed for the third time
 goes in a **"Decide or strike"** list at the top of the report, so it isn't re-proposed silently.
 
+**On a cloud runner `~/.sift/state` doesn't outlive the turn** (on 2026-12-16 it didn't exist at
+all at turn start). So the plan also goes on the board: one card per run, waiting on the
+approver (`canopy agent add --slug sift --ext-id grooming-<date> --status todo --assigned
+"<approver>" --notes "<every plan file's JSON>"`). The carry-over check reads earlier plans
+from `~/.sift/state/grooming-plans/` when it exists, else from the open `grooming-*` cards.
+
 Link every key. Then give the plan: `comment` ops for drafted AC, done statements, description
 additions and repro questions; `link` ops for missing dependencies; `update` ops for epics and
-components (components replace the whole list, so include the existing ones). Field mechanics
+components (components replace the whole list, so include the existing ones). A `link` row
+reads "`key` <outward verb> `outward`": `{"key": "A", "type": "Blocks", "outward": "B"}` makes
+A block B (B waits on A). Field mechanics
 are in `skills/clean-the-backlog` (CCCT hygiene). Dry-run the plan before presenting it:
 `bin/sift-jira apply plan.json --approved-by "<name>" --dry-run`.
 
