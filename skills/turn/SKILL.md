@@ -40,6 +40,13 @@ improvements ship once (a canopy PR) instead of N backports.
   times without an answer goes in a "decide or strike" list at the top; it is not re-proposed silently.
   The cursors (`roadmap-intake`, `review-stale-<P>`) move only after an approved apply, so a missing
   cursor means "due", not "never needed".
+- **`~/.sift/state` does not survive a runner change** (2026-12-22: the previous plan, cursors, reports and
+  snapshot were all gone). When it's empty, restore before treating anything as "never run":
+  `get_agent_state_document(slug=sift)` holds the small state (principles review date, latest sweep,
+  capacity snapshot); the newest open `sweep-<date>` board card holds the plan JSON; and the previous
+  sweep turn's full report is `canopy_sessions_get_session(<its canopy_session_id>, view=conversation)`.
+  At the close, write both back: one `sweep-<date>` card waiting on the approver, with the plan JSON in
+  its notes (close the card it replaces), and the state document.
 - **Sweep plan layout** (what the carry-over check reads). Each lane writes
   `~/.sift/state/sweep-<date>/<lane>-plan.json` (`ccc`, `ccct`, `ci`); merge them into
   `combined-plan.json` (`{"title", "changes"}`) and dry-run that one file. Every row carries
