@@ -126,6 +126,11 @@ ready in time?**
      extends).
 2. **Check each one is linked**, with the right type and direction: "X blocks Y" means Y waits
    on X; use Relates for a pair that doesn't wait on each other. Propose any missing `link`.
+   When a ticket consumes an API another ticket builds, compare the two contracts (field names,
+   values, nulls), not just the link: mobile and web specs are written separately. On 2026-12-23
+   CCCT-2996 read `launch.slug` while CCCT-3062 sent `activity.launch.channel_id`. A mismatch is a
+   finding even when both tickets pass on their own. Also check a ticket blocked by an **epic**: it
+   waits on every child, including those in later sprints.
 3. **Check each blocker will be ready.** For every ticket this one is blocked by:
    - Done → fine.
    - In this sprint → fine, but say the order if both are in the sprint.
@@ -165,6 +170,11 @@ ticket changed, and label kept rows "carried from <date>". Also drop a carried r
 ticket has since started (it's carry-over now, unchecked) or when it's a missing link whose
 blocker is now Done (nothing left to wait on); say what you dropped and why in one line. A row now proposed for the third time
 goes in a **"Decide or strike"** list at the top of the report, so it isn't re-proposed silently.
+
+Every plan row carries `row` (G1, M1…), `first_proposed` and `times_proposed` (+1 each week it is
+carried), and `decide_or_strike: true` from the third time, so the next run doesn't have to dig
+the counts out of old reports. `apply` ignores these keys. When the new card is up, close the
+`grooming-*` card it replaces.
 
 **On a cloud runner `~/.sift/state` doesn't outlive the turn** (on 2026-12-16 it didn't exist at
 all at turn start). So the plan also goes on the board: one card per run, waiting on the
