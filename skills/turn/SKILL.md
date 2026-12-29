@@ -54,6 +54,11 @@ improvements ship once (a canopy PR) instead of N backports.
   `times_proposed` (+1 each sweep it is carried) and `decide_or_strike: true` once
   `times_proposed` ≥ 4. The lanes are independent, so on a big sweep run each in its own
   foreground sub-agent with this layout in its brief.
+- **Ask for the sweep in tiers, not as one long list.** Six weekly asks of up to 75 rows went unanswered
+  (Nov–Dec 2026). Give every row a `batch`: `urgent` (at most 5, where waiting costs something) or
+  `rest`, and save the urgent rows as `urgent-plan.json` too. The card asks for one word: **urgent**,
+  **all** or **none**, says what each does, and shows the urgent comments in full. A lapsed card is not
+  a decline, so nothing is logged as declined without an answer.
 - Interrupt trends ("interrupt summary", "what's coming into CI", "update the interrupt page") →
   `skills/interrupt-summary`; monthly on the 1st (its own schedule), posted to #connect-sift
   after approval.

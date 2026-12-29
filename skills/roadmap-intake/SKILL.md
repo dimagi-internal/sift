@@ -38,6 +38,14 @@ The `cf[10336]`/`cf[10338]` clauses drop archived ideas (ruling 2026-11-04). The
 on `{id, ts}`, so an idea edited since it was last reviewed comes back — re-check it; if it now
 passes, it produces no finding.
 
+**Moved-in ideas.** A ticket moved into CCC from another project keeps its original `created` date,
+so the window above misses it (CCC-512, moved from CCCT on 2026-12-23, was created in November).
+Also pull every live idea with no Prioritization, whatever its age, and treat it as new:
+```bash
+bin/sift-jira search --max 200 --jql "project = CCC AND statusCategory != Done \
+  AND cf[10336] is EMPTY AND cf[10338] is EMPTY AND cf[12800] is EMPTY" > "$T/uncalled.json"
+```
+
 **Product Pod sweep (all planned items, not just new ones).** Product Pod is required on
 everything prioritized (ruling 2026-11-04), so also pull every live CCC item with
 Prioritization set and not `Backlog` and Product Pod empty — check 5 below applies to these
