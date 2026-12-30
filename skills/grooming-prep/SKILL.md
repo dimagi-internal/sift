@@ -65,7 +65,9 @@ Teams share sprint numbers, so several sprints can be "next" at once; list them 
   `upcoming-sprints` lists only sprints that already hold tickets, so a named team missing
   from it may have an **empty** next sprint: check `bin/sift-jira sprints --state future`
   and report "<team>'s <sprint> has no tickets yet" as a question for the room. Don't skip
-  the team without saying so.
+  the team without saying so. Suggest up to three candidates from that team's unscheduled backlog,
+  starting with tickets another team's sprint is waiting on, and check those against step 2
+  (any 8 gets a split).
 - A sprint with tickets from several teams, or tickets with no Team, is a finding for step 2,
   not a reason to skip it.
 
@@ -181,6 +183,10 @@ all at turn start). So the plan also goes on the board: one card per run, waitin
 approver (`canopy agent add --slug sift --ext-id grooming-<date> --status todo --assigned
 "<approver>" --notes "<every plan file's JSON>"`). The carry-over check reads earlier plans
 from `~/.sift/state/grooming-plans/` when it exists, else from the open `grooming-*` cards.
+**Long card notes are read back in parts.** Past about 20,000 characters, `canopy agent task` and
+`get_task` return only the tail, starting with "…" (on 2026-12-30 a 22,697-character plan read back
+with its Green and Mobile rows missing). Compare the row counts with the ones in the notes' first
+line, and fetch the earlier part with `get_task(slug=sift, ref=<ext_id>, notes_to=<n>)`.
 
 Link every key. Then give the plan: `comment` ops for drafted AC, done statements, description
 additions and repro questions; `link` ops for missing dependencies; `update` ops for epics and
