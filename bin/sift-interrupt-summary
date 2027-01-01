@@ -11,7 +11,9 @@ Usage (DIR = a scratch dir for this run):
   bin/sift-interrupt-summary classify DIR/tickets.json -o DIR/assign.json
       Pre-assign each ticket a category: last run's assignment first (state), then the first
       taxonomy rule whose regex hits the title, else the type's catch-all ("by": "fallback").
-      Prints counts and every fallback ticket for the manual pass. Edit assign.json by hand.
+      Prints counts and every fallback ticket for the manual pass.
+      --moves DIR/moves.json applies the manual pass: {"CI-123": "<category>", ...}. Keep that file
+      (and notes.json) on the board card: with the window dates they rebuild the draft anywhere.
   bin/sift-interrupt-summary render DIR/tickets.json DIR/assign.json [--notes DIR/notes.json] -o DIR/interrupt-summary.html
       Validates (every ticket assigned to a known category of its type), computes all numbers,
       fills skills/interrupt-summary/template.html, and writes DIR/stats.json beside the HTML.
@@ -86,12 +88,20 @@ def cmd_fetch(a):
 def cmd_classify(a):
     data, tax = _load(a.tickets), _taxonomy()
     prior = _load(os.path.join(STATE, "assign.json")) if os.path.exists(os.path.join(STATE, "assign.json")) else {}
+    moves = _load(a.moves) if a.moves else {}
+    unknown = sorted(set(moves) - {t["key"] for t in data["tickets"]})
+    if unknown:
+        sys.exit(f"moves: not in this window: {', '.join(unknown)}")
     out, counts, fallbacks = {}, {}, []
     for t in data["tickets"]:
         ty, title = _type(t["type"]), t["summary"]
         names = [c["name"] for c in tax[ty]]
         p = prior.get(t["key"])
-        if p and p.get("category") in names and p.get("type") == ty:
+        if t["key"] in moves:
+            if moves[t["key"]] not in names:
+                sys.exit(f"moves: {t['key']}: '{moves[t['key']]}' is not a {ty} category")
+            row = {"type": ty, "category": moves[t["key"]], "by": "manual"}
+        elif p and p.get("category") in names and p.get("type") == ty:
             row = {"type": ty, "category": p["category"], "by": "prior"}
         else:
             hit = next((c for c in tax[ty] if c["match"] and re.search(c["match"], title, re.I)), None)
@@ -378,6 +388,7 @@ def main():
     f.add_argument("-o", required=True)
     c = sub.add_parser("classify")
     c.add_argument("tickets")
+    c.add_argument("--moves", help='the manual pass, {"CI-123": "<category>"}')
     c.add_argument("-o", required=True)
     r = sub.add_parser("render")
     r.add_argument("tickets")

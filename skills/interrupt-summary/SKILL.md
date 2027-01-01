@@ -42,7 +42,9 @@ matches the title (`"keyword"`), else the type's catch-all (`"fallback"`: Other 
 Product bugs / Platform & admin). It prints per-category counts and lists every fallback.
 
 ## 3. Manual pass — the part that makes the numbers worth reading
-Keywords are a first cut. Edit `$D/assign.json` (change `category` only):
+Keywords are a first cut. Write the corrections to `$D/moves.json` (`{"CI-123": "<category>"}`) and
+re-run `classify` with `--moves "$D/moves.json"`; don't edit `assign.json` by hand, so the pass can
+be replayed elsewhere:
 - **Every `fallback` ticket**: put it in the right category; leave it in the catch-all only when
   it really is general dev work / a product defect / a platform ask.
 - **Every `keyword` ticket**: skim titles per category and move the misfits (e.g. "Test Ready to
@@ -110,10 +112,14 @@ On a yes:
   refused otherwise), then publish `$D/interrupt-summary.html` with
   `url: https://claude.ai/artifact/2vochcmx84jjjk2gBFCkwY`. Never create a new artifact for the
   monthly update — the link people have must keep working.
-- **No Artifact tool (headless/canopy-web turn):** stop at the draft. Say the page is ready and
-  needs an interactive session to publish; leave the HTML attached to the turn. Copy `$D` to
-  `~/.sift/state/interrupt-summary/draft-<YYYY-MM-DD>/` so the publishing session can run
-  `save` on it without rebuilding. The Slack post (step 8) waits for the publish too.
+- **Can't publish from here** (no Artifact tool, or the shared page answers "not found" to
+  `get_artifact`, as it did for the cloud runner's login on 2027-01-01): stop at the draft and say
+  which of the two it was. The Slack post (step 8) waits for the publish too.
+- **Nobody present:** put the ask on ONE board card, `interrupt-<YYYY-MM-DD>`, waiting on the
+  approver, closing any older one it replaces. Its notes hold the window dates, `moves.json`, `notes.json`, the page text and
+  the exact Slack post. Files on a runner are not a hand-off: the 2026-12-01 draft was lost that
+  way. To publish later: `fetch --from … --to …`, `classify --moves`, `render --notes`, compare
+  the totals with the card, publish, `save`.
 - After a successful publish only: `bin/sift-interrupt-summary save "$D"` (carries the
   category assignments forward, snapshots the stats, stamps `last-run`). If `taxonomy.json`
   changed, ship it (branch → PR → merge, per CLAUDE.md).
